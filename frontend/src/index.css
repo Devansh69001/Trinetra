@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Dark investigative console. The palette is deliberately low-chroma so the
+   risk colours -- the only thing that should pull the eye -- actually stand
+   out against it. */
+@theme {
+  --color-ink-950: #0b101a;
+  --color-ink-900: #0f1420;
+  --color-ink-850: #131a29;
+  --color-ink-800: #161d2e;
+  --color-ink-750: #192134;
+  --color-ink-700: #1b2437;
+  --color-ink-600: #28324a;
+  --color-ink-500: #3a4761;
+
+  --color-fg: #e6ebf5;
+  --color-fg-muted: #8b98b4;
+  --color-fg-dim: #5f6b85;
+
+  --color-accent: #6c8cff;
+  --color-hot: #ff5c72;
+  --color-warn: #ffb454;
+  --color-good: #3ddc97;
+
+  --font-mono: Consolas, Menlo, "SF Mono", monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-900);
+  color: var(--color-fg);
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular figures everywhere numbers are compared down a column. */
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-500);
+}

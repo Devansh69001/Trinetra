@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <style>
+      .stage      { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .stage-hi   { fill: url(#accent); stroke: #6366f1; stroke-width: 2.5; rx: 10; }
+      .num        { fill: #6366f1; font-size: 15px; font-weight: 700; }
+      .title      { fill: #0f172a; font-size: 19px; font-weight: 700; }
+      .bullet     { fill: #475569; font-size: 13.5px; }
+      .mono       { fill: #64748b; font-size: 12.5px; font-family: Consolas, Menlo, monospace; }
+      .band       { fill: #f1f5f9; stroke: #e2e8f0; rx: 8; }
+      .bandlabel  { fill: #64748b; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+
+  <!-- header -->
+  <text x="45" y="52" fill="#0f172a" font-size="30" font-weight="700"><tspan fill="#4338ca">Trinetra</tspan><tspan fill="#94a3b8" font-weight="400"> &#183; </tspan>AI-Powered Monitoring &amp; Analysis of Bitcoin Transaction Traffic</text>
+  <text x="45" y="82" fill="#64748b" font-size="16.5">SIH26146 · three views of one transaction: network, blockchain, and the graph that links them · fully offline</text>
+  <line x1="45" y1="100" x2="1555" y2="100" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- ============ ROW 1 ============ -->
+  <text x="45" y="132" class="bandlabel">DATA ACQUISITION  ·  CORRELATION</text>
+
+  <!-- 1 SOURCES -->
+  <rect x="45" y="145" width="280" height="195" class="stage"/>
+  <text x="65" y="175" class="num">01</text>
+  <text x="100" y="176" class="title">Sources</text>
+  <text x="65" y="206" class="bullet">Bulk metadata, three formats:</text>
+  <text x="65" y="228" class="mono">CSV · JSON/JSONL · XML</text>
+  <text x="65" y="255" class="bullet">Synthetic generator with</text>
+  <text x="65" y="274" class="bullet">labelled criminal typologies</text>
+  <text x="65" y="301" class="bullet">Offline GeoIP databases</text>
+  <text x="65" y="320" class="mono">DB-IP Lite: city + ASN</text>
+
+  <!-- 2 INGEST -->
+  <rect x="365" y="145" width="280" height="195" class="stage"/>
+  <text x="385" y="175" class="num">02</text>
+  <text x="420" y="176" class="title">Ingest</text>
+  <text x="385" y="206" class="bullet">Format auto-detection</text>
+  <text x="385" y="228" class="bullet">YAML field mapping —</text>
+  <text x="385" y="247" class="bullet">new schema = config, not code</text>
+  <text x="385" y="274" class="bullet">Streaming parse, flat memory</text>
+  <text x="385" y="301" class="bullet">Validate → quarantine w/ reason</text>
+  <text x="385" y="322" class="bullet">SHA-256 chain of custody</text>
+
+  <!-- 3 STORE -->
+  <rect x="685" y="145" width="280" height="195" class="stage"/>
+  <text x="705" y="175" class="num">03</text>
+  <text x="740" y="176" class="title">Store + Enrich</text>
+  <text x="705" y="206" class="bullet">DuckDB — embedded library,</text>
+  <text x="705" y="225" class="bullet">no server, no port, one file</text>
+  <text x="705" y="252" class="bullet">Amounts as DECIMAL(18,8),</text>
+  <text x="705" y="271" class="bullet">never float</text>
+  <text x="705" y="298" class="bullet">IP → country, city, lat/lon,</text>
+  <text x="705" y="317" class="bullet">ASN, org, anonymiser flag</text>
+
+  <!-- 4 ENTITY RESOLUTION — the differentiator -->
+  <rect x="1005" y="145" width="280" height="195" class="stage-hi"/>
+  <text x="1025" y="175" class="num">04</text>
+  <text x="1060" y="176" class="title">Entity Resolution</text>
+  <text x="1025" y="206" class="bullet">Common-input-ownership</text>
+  <text x="1025" y="225" class="bullet">→ union-find → entity</text>
+  <text x="1025" y="252" class="bullet">Change-address scoring</text>
+  <text x="1025" y="279" fill="#4338ca" font-size="13.5" font-weight="700">IP ↔ wallet correlation:</text>
+  <text x="1025" y="298" class="bullet">first-relay attribution,</text>
+  <text x="1025" y="317" class="bullet">co-occurrence, ASN affinity</text>
+
+  <!-- 5 GRAPH -->
+  <rect x="1325" y="145" width="230" height="195" class="stage"/>
+  <text x="1345" y="175" class="num">05</text>
+  <text x="1380" y="176" class="title">Graph</text>
+  <text x="1345" y="206" class="bullet">Heterogeneous nodes:</text>
+  <text x="1345" y="225" class="mono">Address · Tx · Entity</text>
+  <text x="1345" y="244" class="mono">IP · ASN</text>
+  <text x="1345" y="271" class="bullet">PageRank, k-core,</text>
+  <text x="1345" y="290" class="bullet">betweenness, Louvain</text>
+  <text x="1345" y="317" class="bullet">k-hop neighbourhood API</text>
+
+  <path d="M 325 242 L 360 242" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 645 242 L 680 242" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 965 242 L 1000 242" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 1285 242 L 1320 242" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- connector row1 -> row2 -->
+  <path d="M 1440 340 L 1440 380 L 185 380 L 185 468" stroke="#64748b" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- ============ ROW 2 ============ -->
+  <text x="45" y="455" class="bandlabel">DETECTION  ·  EXPLANATION  ·  DELIVERY</text>
+
+  <!-- 6 FEATURES -->
+  <rect x="45" y="480" width="280" height="200" class="stage"/>
+  <text x="65" y="510" class="num">06</text>
+  <text x="100" y="511" class="title">Feature Store</text>
+  <text x="65" y="541" class="bullet">73 features, seven families:</text>
+  <text x="65" y="565" class="bullet">blockchain · network · graph · temporal</text>
+  <text x="65" y="584" class="bullet">activity rhythm · embeddings · inbound</text>
+  <text x="65" y="613" class="bullet">Split by entity AND by time</text>
+  <text x="65" y="632" class="bullet">— random splits leak</text>
+  <text x="65" y="661" class="bullet">Ground truth kept separate</text>
+
+  <!-- 7 ML -->
+  <rect x="365" y="480" width="280" height="200" class="stage-hi"/>
+  <text x="385" y="510" class="num">07</text>
+  <text x="420" y="511" class="title">ML Ensemble</text>
+  <text x="385" y="541" class="bullet">Isolation Forest + autoencoder</text>
+  <text x="385" y="565" class="bullet">Node2Vec graph embeddings</text>
+  <text x="385" y="589" class="bullet">HDBSCAN typology discovery</text>
+  <text x="385" y="613" class="bullet">XGBoost supervised classifier</text>
+  <text x="385" y="637" class="bullet">Sequence AE (temporal bursts)</text>
+  <text x="385" y="666" fill="#4338ca" font-size="13.5" font-weight="700">→ fused, calibrated risk 0–100</text>
+
+  <!-- 8 EXPLAIN -->
+  <rect x="685" y="480" width="280" height="200" class="stage"/>
+  <text x="705" y="510" class="num">08</text>
+  <text x="740" y="511" class="title">Explainability</text>
+  <text x="705" y="541" class="bullet">TreeSHAP feature attribution</text>
+  <text x="705" y="565" class="bullet">Per-feature reconstruction error</text>
+  <text x="705" y="589" class="bullet">Evidence subgraph + the exact</text>
+  <text x="705" y="608" class="bullet">TXIDs behind each flag</text>
+  <text x="705" y="637" class="bullet">Counterfactual: "if fan-out &lt; 5,</text>
+  <text x="705" y="656" class="bullet">risk drops to 22"</text>
+
+  <!-- 9 ALERTS + UI -->
+  <rect x="1005" y="480" width="550" height="200" class="stage"/>
+  <text x="1025" y="510" class="num">09</text>
+  <text x="1060" y="511" class="title">Alerts, Case Management &amp; Dashboard</text>
+  <text x="1025" y="541" class="bullet">Deduplicated, ranked queue · triage states · analyst feedback</text>
+  <text x="1025" y="565" class="bullet">Evidence bundle export (JSON / CSV / PDF) · immutable audit log</text>
+  <text x="1025" y="594" class="bullet">FastAPI serving the SPA from a single localhost process:</text>
+  <text x="1025" y="618" class="mono">Overview · Alert Queue · Entity Profile · Link Analysis · Timeline · Geo</text>
+  <text x="1025" y="647" class="bullet">Cytoscape.js link analysis — bounded k-hop, expand on click</text>
+  <text x="1025" y="668" class="bullet">d3-geo map with bundled GeoJSON — no tile server, works offline</text>
+
+  <path d="M 325 578 L 360 578" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 645 578 L 680 578" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 965 578 L 1000 578" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ============ INVARIANTS BAND ============ -->
+  <rect x="45" y="712" width="1510" height="88" class="band"/>
+  <text x="68" y="740" class="bandlabel">DESIGN INVARIANTS</text>
+
+  <text x="68" y="768" fill="#0f172a" font-size="13.5" font-weight="700">Zero network at runtime</text>
+  <text x="68" y="788" class="bullet">embedded DB, loopback-only API, no cloud</text>
+
+  <text x="405" y="768" fill="#0f172a" font-size="13.5" font-weight="700">Exact satoshi arithmetic</text>
+  <text x="405" y="788" class="bullet">Decimal end to end; float would fake anomalies</text>
+
+  <text x="775" y="768" fill="#0f172a" font-size="13.5" font-weight="700">Tx = blockchain fact, row = observation</text>
+  <text x="775" y="788" class="bullet">the split first-relay attribution depends on</text>
+
+  <text x="1195" y="768" fill="#0f172a" font-size="13.5" font-weight="700">Fixed seeds, restartable</text>
+  <text x="1195" y="788" class="bullet">reproducible in front of judges</text>
+
+  <line x1="390" y1="730" x2="390" y2="782" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="760" y1="730" x2="760" y2="782" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="1180" y1="730" x2="1180" y2="782" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="45" y="840" fill="#94a3b8" font-size="12.5">Heuristic limits stated by design: CoinJoin defeats common-input-ownership; NAT, VPN and Tor defeat IP attribution. Every link carries a confidence score — none is asserted as fact.</text>
+</svg>

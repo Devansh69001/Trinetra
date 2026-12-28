@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8">
+<title>Trinetra CLI evidence</title>
+<style>
+ body{margin:0;background:#0d1117;font-family:Consolas,Menlo,monospace;padding:26px 30px}
+ h1{color:#e6ebf5;font:600 16px "Segoe UI",sans-serif;margin:0 0 3px}
+ h1 b{color:#7c8cff}
+ .sub{color:#7d8aa5;font:400 12px "Segoe UI",sans-serif;margin:0 0 18px}
+ pre{color:#c9d4e6;font-size:12.5px;line-height:1.52;margin:0;white-space:pre}
+ .p{color:#3ddc97} .c{color:#6c8cff} .ok{color:#3ddc97} .w{color:#ffb454} .n{color:#5f6b85}
+</style>
+<h1><b>Trinetra</b> &mdash; pipeline evidence</h1>
+<p class="sub">Schema auto-adaptation, data-quality quarantine, offline GeoIP, and entity resolution scored against ground truth. SIH26146.</p>
+<pre><span class="p">$</span> <span class="c">trinetra --version</span>
+Trinetra 0.1.0
+
+<span class="p">$</span> <span class="c">trinetra inspect data/samples/observations_alt.json     </span><span class="n">#  unknown schema -&gt; draft mapping</span>
+observations_alt.json  format=json  paths=14
+
+  source path                        type      fill  -&gt; canonical
+  ---------------------------------- -------- -----  -- ------------------
+  fee_sat                            int      100%  <span class="ok">-&gt;</span> fee
+  inputs                             unknown    0%     (raw_extra)
+  inputs[].addr                      str       88%  <span class="ok">-&gt;</span> input_addresses
+  inputs[].value_sat                 int       88%  <span class="ok">-&gt;</span> input_amounts
+  meta.capture                       str      100%     (raw_extra)
+  meta.seen_at                       int      100%  <span class="ok">-&gt;</span> timestamp
+  outputs[].addr                     str      100%  <span class="ok">-&gt;</span> output_addresses
+  outputs[].value_sat                int      100%  <span class="ok">-&gt;</span> output_amounts
+  peer.local_addr                    str      100%  <span class="ok">-&gt;</span> dst_ip
+  peer.local_port                    int      100%  <span class="ok">-&gt;</span> dst_port
+  peer.remote_addr                   str      100%  <span class="ok">-&gt;</span> src_ip
+  peer.remote_port                   int      100%  <span class="ok">-&gt;</span> src_port
+  spk_kind                           str      100%  <span class="ok">-&gt;</span> script_type
+  tx_hash                            str      100%  <span class="ok">-&gt;</span> txid
+
+
+<span class="p">$</span> <span class="c">trinetra ingest data/generated/observations.csv</span>
+  observations.csv: 100032/100032 rows (100.0%), 33333 new transactions
+  database: 100,032 observations, 33,333 transactions, 0 quarantined
+
+<span class="p">$</span> <span class="c">trinetra ingest data/samples/observations_bad.csv        </span><span class="n">#  data-quality handling</span>
+  observations_bad.csv: 0/5 rows (0.0%) - all rejected, each with a reason
+<span class="w">      row 1: record: output arity mismatch: 2 addresses vs 1 amounts</span>
+<span class="w">      row 2: txid: String should have at least 64 characters</span>
+<span class="w">      row 3: record: transaction has no outputs</span>
+<span class="w">      row 4: record: negative amount</span>
+<span class="w">      row 5: src_ip: value is not a valid IPv4 or IPv6 address</span>
+
+<span class="p">$</span> <span class="c">trinetra enrich                                          </span><span class="n">#  offline GeoIP, no network</span>
+  resolved 1,294 distinct source IPs
+    country   1,294 (100.0%)   |   ASN  1,104 (85.3%)   |   countries 83
+    anonymiser ASNs 72 (5.6%) -- a feature, not a verdict
+
+<span class="p">$</span> <span class="c">trinetra cluster --score-against data/generated/ground_truth_addresses.csv</span>
+entity resolution
+  addresses clustered   222,370
+  entities discovered   160,243
+  largest entity        3,052 addresses
+  mean addr/entity      1.4
+  change-output links   3,810
+  transactions attributed 32,819
+  IP&lt;<span class="ok">-&gt;</span>entity links       9,231 (first-relay evidence)
+
+clustering quality vs ground truth
+  matched_addresses      222370
+  adjusted_rand_index    0.2404
+  true_entities          583
+  predicted_entities     160243
+  computed_at            2026-09-08T10:19:02.225011+00:00
+  spendable_addresses    67212
+<span class="ok">  adjusted_rand_index_spendable 0.4942</span></pre>

@@ -1,0 +1,59 @@
+$ trinetra --version
+Trinetra 0.1.0
+
+$ trinetra inspect data/samples/observations_alt.json     # unknown schema -> draft mapping
+observations_alt.json  format=json  paths=14
+
+  source path                        type      fill  -> canonical
+  ---------------------------------- -------- -----  -- ------------------
+  fee_sat                            int      100%  -> fee
+  inputs                             unknown    0%     (raw_extra)
+  inputs[].addr                      str       88%  -> input_addresses
+  inputs[].value_sat                 int       88%  -> input_amounts
+  meta.capture                       str      100%     (raw_extra)
+  meta.seen_at                       int      100%  -> timestamp
+  outputs[].addr                     str      100%  -> output_addresses
+  outputs[].value_sat                int      100%  -> output_amounts
+  peer.local_addr                    str      100%  -> dst_ip
+  peer.local_port                    int      100%  -> dst_port
+  peer.remote_addr                   str      100%  -> src_ip
+  peer.remote_port                   int      100%  -> src_port
+  spk_kind                           str      100%  -> script_type
+  tx_hash                            str      100%  -> txid
+
+
+$ trinetra ingest data/generated/observations.csv
+  observations.csv: 100032/100032 rows (100.0%), 33333 new transactions
+  database: 100,032 observations, 33,333 transactions, 0 quarantined
+
+$ trinetra ingest data/samples/observations_bad.csv        # data-quality handling
+  observations_bad.csv: 0/5 rows (0.0%) - all rejected, each with a reason
+      row 1: record: output arity mismatch: 2 addresses vs 1 amounts
+      row 2: txid: String should have at least 64 characters
+      row 3: record: transaction has no outputs
+      row 4: record: negative amount
+      row 5: src_ip: value is not a valid IPv4 or IPv6 address
+
+$ trinetra enrich                                          # offline GeoIP, no network
+  resolved 1,294 distinct source IPs
+    country   1,294 (100.0%)   |   ASN  1,104 (85.3%)   |   countries 83
+    anonymiser ASNs 72 (5.6%) -- a feature, not a verdict
+
+$ trinetra cluster --score-against data/generated/ground_truth_addresses.csv
+entity resolution
+  addresses clustered   222,370
+  entities discovered   160,243
+  largest entity        3,052 addresses
+  mean addr/entity      1.4
+  change-output links   3,810
+  transactions attributed 32,819
+  IP<->entity links       9,231 (first-relay evidence)
+
+clustering quality vs ground truth
+  matched_addresses      222370
+  adjusted_rand_index    0.2404
+  true_entities          583
+  predicted_entities     160243
+  computed_at            2026-09-08T10:19:02.225011+00:00
+  spendable_addresses    67212
+  adjusted_rand_index_spendable 0.4942

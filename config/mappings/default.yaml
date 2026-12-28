@@ -1,0 +1,68 @@
+# Default field mapping — matches the output of our own synthetic generator.
+#
+# Parsers never reference source column names directly; they resolve everything
+# through a mapping like this one. Absorbing a dataset whose schema you have
+# never seen is therefore a matter of writing one of these files, not editing
+# three parsers and every feature module under time pressure.
+#
+# See config/mappings/example_alt.yaml for the same data under a deliberately
+# different, nested schema — that pair is what proves the mechanism works.
+
+version: 1
+source: synthetic_v1
+description: Canonical layout emitted by datagen/
+
+# What to do with source columns that no rule below claims.
+#   keep -> land them in TxObservation.raw_extra (default; nothing is lost)
+#   drop -> discard silently
+unmapped: keep
+
+fields:
+  timestamp:
+    from: timestamp
+    type: datetime
+    tz: UTC
+
+  txid:
+    from: txid
+
+  src_ip:   {from: src_ip}
+  dst_ip:   {from: dst_ip}
+  src_port: {from: src_port, type: int}
+  dst_port: {from: dst_port, type: int, default: 8333}
+
+  # Flat CSV packs a list into one delimited cell; JSON and XML carry a real
+  # list. Both resolve through the same rule.
+  input_addresses:
+    from: input_addresses
+    type: list
+    delimiter: "|"
+
+  output_addresses:
+    from: output_addresses
+    type: list
+    delimiter: "|"
+
+  input_amounts:
+    from: input_amounts
+    type: list[decimal]
+    delimiter: "|"
+    unit: btc
+
+  output_amounts:
+    from: output_amounts
+    type: list[decimal]
+    delimiter: "|"
+    unit: btc
+
+  fee:
+    from: fee
+    type: decimal
+    unit: btc
+
+  script_type:
+    from: script_type
+    # Values are normalized case-insensitively against the ScriptType enum and
+    # its known aliases, so a plain "P2WPKH" or "witness_v0_keyhash" needs no
+    # entry here. enum_map is only for vocabularies the enum does not know.
+    enum_map: {}

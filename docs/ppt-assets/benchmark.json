@@ -1,0 +1,144 @@
+{
+  "results": [
+    {
+      "rows": 10000,
+      "ok": true,
+      "wall_seconds": 18.9,
+      "peak_rss_mb": 350.3,
+      "db_mb": 23.9,
+      "stages": {
+        "generate": 3.52,
+        "ingest": 2.15,
+        "enrich": 0.34,
+        "cluster": 0.65,
+        "graph": 0.45,
+        "embed": 2.46,
+        "sequence": 0.04,
+        "featurize": 0.3,
+        "score": 0.88,
+        "train": 2.1,
+        "fuse": 1.97,
+        "discover": 0.47
+      },
+      "details": {
+        "generate": "10,015 observations, 3,333 transactions, 4 illicit entities",
+        "ingest": "10,015/10,015 rows, 0 quarantined",
+        "enrich": "440 IPs, 53 countries, 383 with ASN",
+        "cluster": "11,215 clusters from 20,467 addresses, 1,440 IP links",
+        "graph": "116 nodes, 732 edges, 5 communities",
+        "embed": "116 entities x 16 dims from 1,160 walks",
+        "sequence": "1,272 entities, 8 latent dims, 39.2% variance retained, mean reconstruction error 1.2386",
+        "featurize": "122 entities x 65 features",
+        "score": "isolation forest over 122 entities",
+        "train": "8 positives, CV PR-AUC 0.1088 +/- 0.0577",
+        "fuse": "122 alerts, Brier 0.0804 -> 0.0637",
+        "discover": "0 behavioural clusters over 122 entities"
+      }
+    },
+    {
+      "rows": 50000,
+      "ok": true,
+      "wall_seconds": 43.69,
+      "peak_rss_mb": 499.3,
+      "db_mb": 70.8,
+      "stages": {
+        "generate": 10.43,
+        "ingest": 10.44,
+        "enrich": 0.2,
+        "cluster": 2.4,
+        "graph": 1.72,
+        "embed": 6.07,
+        "sequence": 0.1,
+        "featurize": 0.42,
+        "score": 1.05,
+        "train": 3.21,
+        "fuse": 3.1,
+        "discover": 1.18
+      },
+      "details": {
+        "generate": "49,904 observations, 16,666 transactions, 9 illicit entities",
+        "ingest": "49,904/49,904 rows, 0 quarantined",
+        "enrich": "756 IPs, 72 countries, 637 with ASN",
+        "cluster": "31,403 clusters from 67,216 addresses, 4,440 IP links",
+        "graph": "514 nodes, 5,459 edges, 9 communities",
+        "embed": "514 entities x 16 dims from 5,140 walks",
+        "sequence": "3,863 entities, 8 latent dims, 38.9% variance retained, mean reconstruction error 1.2211",
+        "featurize": "518 entities x 65 features",
+        "score": "isolation forest over 518 entities",
+        "train": "16 positives, CV PR-AUC 0.1793 +/- 0.0887",
+        "fuse": "200 alerts, Brier 0.0356 -> 0.0298",
+        "discover": "3 behavioural clusters over 518 entities"
+      }
+    },
+    {
+      "rows": 100000,
+      "ok": true,
+      "wall_seconds": 80.4,
+      "peak_rss_mb": 636.1,
+      "db_mb": 139.7,
+      "stages": {
+        "generate": 22.39,
+        "ingest": 21.71,
+        "enrich": 0.2,
+        "cluster": 4.76,
+        "graph": 3.59,
+        "embed": 11.97,
+        "sequence": 0.17,
+        "featurize": 0.62,
+        "score": 1.05,
+        "train": 4.23,
+        "fuse": 4.12,
+        "discover": 2.28
+      },
+      "details": {
+        "generate": "99,952 observations, 33,333 transactions, 17 illicit entities",
+        "ingest": "99,952/99,952 rows, 0 quarantined",
+        "enrich": "1,263 IPs, 84 countries, 1,079 with ASN",
+        "cluster": "63,219 clusters from 135,749 addresses, 8,585 IP links",
+        "graph": "997 nodes, 11,823 edges, 10 communities",
+        "embed": "997 entities x 16 dims from 9,970 walks",
+        "sequence": "7,513 entities, 8 latent dims, 38.8% variance retained, mean reconstruction error 1.2197",
+        "featurize": "1,008 entities x 65 features",
+        "score": "isolation forest over 1,008 entities",
+        "train": "19 positives, CV PR-AUC 0.1753 +/- 0.1380",
+        "fuse": "200 alerts, Brier 0.0187 -> 0.0188",
+        "discover": "5 behavioural clusters over 1,008 entities"
+      }
+    },
+    {
+      "rows": 500000,
+      "ok": true,
+      "wall_seconds": 407.15,
+      "peak_rss_mb": 1824.7,
+      "db_mb": 675.6,
+      "stages": {
+        "generate": 108.11,
+        "ingest": 118.96,
+        "enrich": 0.75,
+        "cluster": 28.33,
+        "graph": 26.37,
+        "embed": 79.94,
+        "sequence": 0.86,
+        "featurize": 1.97,
+        "score": 1.58,
+        "train": 12.49,
+        "fuse": 12.1,
+        "discover": 12.06
+      },
+      "details": {
+        "generate": "500,056 observations, 166,666 transactions, 87 illicit entities",
+        "ingest": "500,056/500,056 rows, 0 quarantined",
+        "enrich": "5,332 IPs, 117 countries, 4,478 with ASN",
+        "cluster": "290,322 clusters from 661,917 addresses, 50,229 IP links",
+        "graph": "5,821 nodes, 67,500 edges, 17 communities",
+        "embed": "5,821 entities x 16 dims from 58,210 walks",
+        "sequence": "44,569 entities, 8 latent dims, 40.3% variance retained, mean reconstruction error 1.2062",
+        "featurize": "5,882 entities x 65 features",
+        "score": "isolation forest over 5,882 entities",
+        "train": "221 positives, CV PR-AUC 0.3440 +/- 0.0341",
+        "fuse": "200 alerts, Brier 0.0336 -> 0.0297",
+        "discover": "13 behavioural clusters over 5,882 entities"
+      }
+    }
+  ]
+}

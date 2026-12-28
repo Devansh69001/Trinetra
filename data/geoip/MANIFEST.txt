@@ -1,0 +1,71 @@
+GeoIP databases — required, and NOT committed to git
+====================================================
+
+The .mmdb files are binary blobs of tens of megabytes. They live in the release
+tarball, not in version control. This file records exactly which ones the code
+expects so a fresh clone knows what is missing and why.
+
+Download these while you have a network. Do it in week one, not the night
+before a demo.
+
+
+REQUIRED FILES
+--------------
+
+  data/geoip/dbip-city-lite.mmdb    country, city, latitude/longitude
+  data/geoip/dbip-asn-lite.mmdb     ASN number and organization
+
+
+WHERE TO GET THEM
+-----------------
+
+Preferred — DB-IP Lite (CC BY 4.0, no account, direct download):
+
+    https://db-ip.com/db/download/ip-to-city-lite
+    https://db-ip.com/db/download/ip-to-asn-lite
+
+  Files arrive as dbip-city-lite-YYYY-MM.mmdb.gz. Decompress and rename to the
+  names above so the code finds them regardless of vintage:
+
+    gunzip -c dbip-city-lite-2025-09.mmdb.gz > data/geoip/dbip-city-lite.mmdb
+    gunzip -c dbip-asn-lite-2025-09.mmdb.gz  > data/geoip/dbip-asn-lite.mmdb
+
+Alternative — MaxMind GeoLite2:
+
+    https://dev.maxmind.com/geoip/geolite2-free-geolocation-data
+
+  Same .mmdb format and the geoip2 reader handles both. It requires a free
+  MaxMind account and a licence key. That account signup is a network- and
+  human-dependent step, which is precisely why DB-IP Lite is the default here.
+
+
+AFTER DOWNLOADING
+-----------------
+
+Record what you actually shipped, so the write-up can state the database
+vintage rather than implying live accuracy:
+
+    sha256sum data/geoip/*.mmdb >> data/geoip/MANIFEST.txt
+
+Then confirm the code sees them:
+
+    make info
+
+
+WHY THIS MATTERS FOR THE WRITE-UP
+---------------------------------
+
+A bundled GeoIP database is a dated snapshot. IP-to-ASN and IP-to-country
+assignments drift as address space is reallocated, so an attribution made
+offline is accurate as of the database vintage and no later. The ip_geo table
+carries a geoip_db_version column for exactly this reason: every geo claim the
+system makes can be traced to the specific database that produced it.
+
+State this limitation explicitly. Claiming live geo accuracy from an offline
+snapshot is the kind of overreach a domain judge will catch.
+
+# fetched 2026-09-08T07:09:12Z  release=2026-09  source=https://download.db-ip.com/free/dbip-city-lite-2026-09.mmdb.gz
+05a10861259c7966cb54d7181ef8c360de8c8829d182098c0e62a9b7d54cd50d  data/geoip/dbip-city-lite.mmdb
+
+# fetched 2026-09-08T07:09:26Z  release=2026-09  source=https://download.db-ip.com/free/dbip-asn-lite-2026-09.mmdb.gz
+ab07c764a10c4f8c2f3539377fa86e5c928243084aafd359d1be4cb8543d7406  data/geoip/dbip-asn-lite.mmdb

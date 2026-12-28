@@ -1,0 +1,69 @@
+# A deliberately different schema for exactly the same data.
+#
+# Renamed columns, satoshi integers instead of BTC decimals, epoch seconds
+# instead of ISO timestamps, a vendor script vocabulary, and nested input/output
+# objects instead of parallel lists.
+#
+# The Phase 1 exit gate ingests data/samples/observations_alt.json through this
+# mapping and asserts the resulting canonical records are IDENTICAL to those
+# produced from the canonical sample via default.yaml — with zero code changes.
+#
+# This is the test that matters if an evaluator hands over an unfamiliar file.
+
+version: 1
+source: vendor_alt_v1
+description: Renamed, nested, satoshi-denominated variant used to prove schema flexibility
+
+unmapped: keep
+
+fields:
+  timestamp:
+    from: meta.seen_at
+    type: datetime
+    format: epoch_seconds     # integer seconds since 1970-01-01
+    tz: UTC
+
+  txid:
+    from: tx_hash
+
+  src_ip:   {from: peer.remote_addr}
+  dst_ip:   {from: peer.local_addr}
+  src_port: {from: peer.remote_port, type: int}
+  dst_port: {from: peer.local_port,  type: int, default: 8333}
+
+  # "[]" walks into every element of a list and pulls one field out of each,
+  # which is what collapses nested objects into the canonical parallel lists.
+  input_addresses:
+    from: "inputs[].addr"
+    type: list
+
+  input_amounts:
+    from: "inputs[].value_sat"
+    type: list[decimal]
+    unit: satoshi             # divided by 1e8 at parse time, in one place
+
+  output_addresses:
+    from: "outputs[].addr"
+    type: list
+
+  output_amounts:
+    from: "outputs[].value_sat"
+    type: list[decimal]
+    unit: satoshi
+
+  fee:
+    from: fee_sat
+    type: decimal
+    unit: satoshi
+
+  script_type:
+    from: spk_kind
+    # Bitcoin Core's RPC vocabulary. These particular values are already known
+    # to ScriptType.coerce; they are listed explicitly to document the intent
+    # and to show how a genuinely unknown vocabulary would be handled.
+    enum_map:
+      pubkeyhash: p2pkh
+      scripthash: p2sh
+      witness_v0_keyhash: p2wpkh
+      witness_v0_scripthash: p2wsh
+      witness_v1_taproot: p2tr
